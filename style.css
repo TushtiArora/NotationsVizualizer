@@ -1,0 +1,234 @@
+:root {
+    --bg-color: #0f0c29;
+    --primary-glow: #24243e;
+    --secondary-glow: #302b63;
+    --text-color: #f0f0f0;
+    --border-color: #4a4a5a;
+    --accent-color: #6a11cb;
+    --button-bg: #5f2c82;
+    --button-hover-bg: #4c2269;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--text-color);
+    background: linear-gradient(to right, var(--bg-color), var(--primary-glow), var(--secondary-glow));
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header, main, footer {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.5rem 0;
+}
+
+header {
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: #c0c0c0;
+}
+
+main {
+    flex-grow: 1;
+}
+
+.plot-container {
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    padding: 1rem;
+}
+
+#plotCanvas {
+    width: 100%;
+    height: 50vh;
+    display: block;
+}
+
+.tooltip {
+    position: absolute;
+    display: none;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--accent-color);
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 0.9rem;
+    pointer-events: none;
+    white-space: pre-wrap;
+}
+
+.controls-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+.control-panel, .legend-panel {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.input-group, .slider-group, .button-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    padding: 0.75rem;
+    background: #1a1a2e;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    background: var(--button-bg);
+    border: none;
+    border-radius: 5px;
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background: var(--button-hover-bg);
+    transform: translateY(-2px);
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.slider-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+#functionList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.function-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1a1a2e;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-family: monospace;
+}
+
+.function-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.color-swatch {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #ff5555;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 0.5rem;
+}
+.remove-btn:hover{
+    color: #ff0000;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+}
+/* Add this to your style.css file */
+
+.plot-container {
+    position: relative; /* This is crucial for positioning the tooltip inside */
+}
+
+.tooltip {
+    position: absolute;
+    display: none;
+    background: rgba(26, 26, 46, 0.9);
+    border: 1px solid var(--accent-color);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.9rem;
+    font-family: monospace;
+    pointer-events: none; /* Ensures the tooltip doesn't block mouse events for the canvas */
+    white-space: pre-wrap; /* Allows the use of '\n' for new lines in the text */
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+/* Responsive Design */
+@media (max-width: 900px) {
+    .controls-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    .input-group {
+        flex-direction: column;
+    }
+    .button-group button {
+        width: 100%;
+    }
+}

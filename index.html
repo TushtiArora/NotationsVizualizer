@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Growth Rate Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Algorithm Growth Rate Visualizer</h1>
+        <p>A visual plotter where students can input functions and compare their growth rates dynamically.</p>
+    </header>
+
+    <main>
+        <div class="plot-container">
+        <canvas id="plotCanvas"></canvas>
+        <div id="tooltip" class="tooltip"></div>
+        </div>
+
+        <div class="controls-container">
+            <div class="control-panel">
+                <h2>Controls</h2>
+                <div class="input-group">
+                    <input type="text" id="functionInput" placeholder="e.g., n * Math.log(n)">
+                    <button id="addFunctionBtn">Add Function</button>
+                </div>
+                <div class="slider-group">
+                    <label for="nRange">n-Range: <span id="nRangeValue">500</span></label>
+                    <input type="range" id="nRange" min="10" max="2000" value="500">
+                </div>
+                <div class="button-group">
+                    <button id="compareBtn">Compare Common Functions</button>
+                    <button id="resetBtn">Reset</button>
+                    <button id="exportBtn">Export as PNG</button>
+                </div>
+            </div>
+
+            <div class="legend-panel">
+                <h2>Functions</h2>
+                <div id="functionList">
+                    </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Tushti Arora 2024UCA1833</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
